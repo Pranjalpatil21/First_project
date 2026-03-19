@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Management System</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f2f2;
+            padding: 30px;
+        }
+
+        .container {
+            width: 450px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        form {
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        input {
+            width: 95%;
+            padding: 8px;
+            margin: 6px 0;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background: #4CAF50;
+            color: white;
+            border: none;
+            font-size: 15px;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+
+        button:hover {
+            background: #43a047;
+        }
+
+        .note {
+            font-size: 13px;
+            color: #555;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Student Management System</h2>
+
+    <!-- DISPLAY STUDENTS -->
+    <form action="/cgi-bin/server.py" method="post">
+        <input type="hidden" name="action" value="display">
+        <button type="submit">Display All Students</button>
+    </form>
+
+    <!-- ADD STUDENT -->
+    <form action="/cgi-bin/server.py" method="post">
+        <input type="hidden" name="action" value="add">
+
+        <input type="text" name="roll" placeholder="Roll Number" required>
+        <input type="text" name="name" placeholder="Student Name" required>
+        <input type="text" name="marks" placeholder="Marks" required>
+
+        <button type="submit">Add Student</button>
+    </form>
+
+    <!-- SEARCH STUDENT -->
+    <form action="/cgi-bin/server.py" method="post">
+        <input type="hidden" name="action" value="search">
+
+        <input type="text" name="roll" placeholder="Roll Number" required>
+
+        <button type="submit">Search Student</button>
+    </form>
+
+    <!-- DELETE STUDENT -->
+    <form action="/cgi-bin/server.py" method="post">
+        <input type="hidden" name="action" value="delete">
+
+        <input type="text" name="roll" placeholder="Roll Number" required>
+
+        <button type="submit">Delete Student</button>
+    </form>
+
+    <div class="note">
+        <p>Backend: C++ | Middleware: Python CGI</p>
+        <p>Data stored in file (data.txt)</p>
+    </div>
+</div>
+
+</body>
+</html>
